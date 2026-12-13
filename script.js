@@ -13,10 +13,11 @@ const projects = [
   ['p17', 'residential', "Living room with feature wall lighting"], ['p18', 'residential', "Modern kitchen fit-out"], ['p19', 'residential', "Dining area with built-in joinery"], ['p20', 'residential', "Open-plan living & dining interior"]
 ];
 
+const DIMS = {"p08": [742, 555], "p12": [742, 555], "p13": [742, 555], "p04": [742, 555], "p14": [742, 559], "p20": [742, 558], "p05": [742, 555], "p09": [742, 555], "p02": [742, 559], "p17": [742, 555], "p19": [742, 558], "p07": [742, 555], "p11": [758, 1219], "p15": [742, 559], "p01": [758, 1222], "p06": [762, 1218], "p16": [762, 1218], "p18": [742, 555], "p10": [742, 555], "p03": [742, 559]};
 const gallery = document.getElementById('gallery');
 if (gallery) {
   gallery.innerHTML = projects.map(([img, cat, cap]) =>
-    `<figure data-cat="${cat}"><img src="images/${img}.webp" alt="${cap || 'ZAK fit-out project'}" loading="lazy">` +
+    `<figure data-cat="${cat}"><img src="images/${img}.webp" alt="${cap || 'ZAK fit-out project'}" loading="lazy" width="${DIMS[img][0]}" height="${DIMS[img][1]}">` +
     (cap ? `<figcaption>${cap}</figcaption>` : '') + `</figure>`).join('');
 
   document.querySelectorAll('.filters button').forEach(btn => {
@@ -73,8 +74,20 @@ if (form) {
   const WA = '971545805084';
   const EMAIL = 'info@zakcontracting.com';
   const USE_NETLIFY_FORMS = false;  // set to false if the site is NOT hosted on Netlify
-  const summary = d =>
-    `Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nEmail: ${d.get('email') || '-'}\nService: ${d.get('service')}\n\n${d.get('message') || ''}`;
+  // Build the enquiry text. bold=true uses WhatsApp *bold* formatting.
+  const summary = (d, bold) => {
+    const b = t => bold ? `*${t}*` : t;
+    const lines = [
+      `${b('Name:')} ${d.get('name').trim()}`,
+      `${b('Phone:')} ${d.get('phone').trim()}`
+    ];
+    if (d.get('email')) lines.push(`${b('Email:')} ${d.get('email').trim()}`);
+    lines.push(`${b('Service required:')} ${d.get('service')}`);
+    const msg = (d.get('message') || '').trim();
+    return lines.join('\n') + (msg ? `\n\n${b('Project details:')}\n${msg}` : '');
+  };
+  const greeting = 'Hello ZAK Interior Fit Out team,\n\nI would like to request a quotation for my project. Here are my details:\n\n';
+  const signoff = d => `\n\nPlease let me know a convenient time to discuss.\nThank you,\n${d.get('name').trim()}\n\n_Sent from the website: ${location.hostname}_`;
   const setStatus = (msg, cls) => { status.textContent = msg; status.className = 'form-status ' + (cls || ''); };
 
   form.addEventListener('submit', async e => {
@@ -93,7 +106,7 @@ if (form) {
       setStatus('Thank you! Your request has been sent. We will contact you shortly.', 'ok');
     } catch {
       // Host without form handling: open email app instead
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Quote request – ' + data.get('service'))}&body=${encodeURIComponent(summary(data))}`;
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Quotation request: ' + data.get('service') + ' – ' + data.get('name'))}&body=${encodeURIComponent(greeting + summary(data, false) + signoff(data).replace(/_/g, ''))}`;
       setStatus('Your email app has opened. Just press send.', 'ok');
     }
   });
@@ -101,8 +114,25 @@ if (form) {
   document.getElementById('waSend').addEventListener('click', () => {
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent('Hello ZAK Interior Fit Out,\n\n' + summary(data))}`, '_blank', 'noopener');
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(greeting + summary(data, true) + signoff(data))}`, '_blank', 'noopener');
   });
+}
+
+/* ---------- Highlight the current section in the menu (home page) ---------- */
+const navLinks = [...document.querySelectorAll('.menu a[data-sec]')];
+const secIds = ['home', 'about', 'services', 'expertise', 'projects', 'clients', 'contact'].filter(id => document.getElementById(id));
+if (secIds.length && !document.body.classList.contains('service-page')) {
+  const setActive = () => {
+    const y = window.scrollY + 120;
+    let current = secIds[0];
+    secIds.forEach(id => { if (document.getElementById(id).offsetTop <= y) current = id; });
+    navLinks.forEach(a => a.classList.toggle('active', a.dataset.sec === current));
+  };
+  window.addEventListener('scroll', setActive, { passive: true });
+  navLinks.forEach(a => a.addEventListener('click', () => {
+    navLinks.forEach(x => x.classList.toggle('active', x === a));
+  }));
+  setActive();
 }
 
 /* ---------- Footer year ---------- */
