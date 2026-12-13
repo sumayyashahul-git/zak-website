@@ -6,11 +6,11 @@
    Add a caption to any project, e.g.
    ['p06', 'commercial', 'Jaecoo Showroom – Dubai'] */
 const projects = [
-  ['p01', 'commercial', ''], ['p02', 'commercial', ''], ['p03', 'commercial', ''], ['p04', 'commercial', ''],
-  ['p05', 'commercial', ''], ['p06', 'commercial', ''], ['p07', 'commercial', ''], ['p08', 'commercial', ''],
-  ['p09', 'commercial', ''], ['p10', 'commercial', ''], ['p11', 'residential', ''], ['p12', 'commercial', ''],
-  ['p13', 'residential', ''], ['p14', 'commercial', ''], ['p15', 'residential', ''], ['p16', 'residential', ''],
-  ['p17', 'residential', ''], ['p18', 'residential', ''], ['p19', 'residential', ''], ['p20', 'residential', '']
+  ['p01', 'commercial', "Showroom reception & display wall"], ['p02', 'commercial', "Showroom glass frontage with LED features"], ['p03', 'commercial', "Showroom entrance with LED ceiling"], ['p04', 'commercial', "Kids' play area with feature mural"],
+  ['p05', 'commercial', "Omoda & Jaecoo showroom façade"], ['p06', 'commercial', "Jaecoo showroom: printed ceiling feature"], ['p07', 'commercial', "LED feature room"], ['p08', 'commercial', "Showroom lounge & display screens"],
+  ['p09', 'commercial', "Lynk & Co showroom feature wall"], ['p10', 'commercial', "Commercial washroom fit-out"], ['p11', 'residential', "Restaurant dining interior"], ['p12', 'commercial', "Office breakout area with timber ceiling"],
+  ['p13', 'residential', "Lounge with timber slat ceiling"], ['p14', 'commercial', "Open-plan office with glass partitions"], ['p15', 'residential', "Dining room with shelving partition"], ['p16', 'residential', "Kitchen with feature ceiling lighting"],
+  ['p17', 'residential', "Living room with feature wall lighting"], ['p18', 'residential', "Modern kitchen fit-out"], ['p19', 'residential', "Dining area with built-in joinery"], ['p20', 'residential', "Open-plan living & dining interior"]
 ];
 
 const gallery = document.getElementById('gallery');
@@ -72,7 +72,7 @@ if (form) {
   const status = document.getElementById('formStatus');
   const WA = '971545805084';
   const EMAIL = 'info@zakcontracting.com';
-  const USE_NETLIFY_FORMS = true;   // set to false if the site is NOT hosted on Netlify
+  const USE_NETLIFY_FORMS = false;  // set to false if the site is NOT hosted on Netlify
   const summary = d =>
     `Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nEmail: ${d.get('email') || '-'}\nService: ${d.get('service')}\n\n${d.get('message') || ''}`;
   const setStatus = (msg, cls) => { status.textContent = msg; status.className = 'form-status ' + (cls || ''); };
