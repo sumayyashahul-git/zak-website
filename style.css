@@ -311,3 +311,130 @@ img{height:auto}
 .theme-picker.open .theme-panel{display:block}
 .theme-toggle{width:50px;height:50px;margin-left:4px}
 @media (max-width:760px){.theme-panel{transform:none;bottom:62px}}
+
+/* ===== v5: tighter spacing & smaller type ===== */
+html{font-size:15px}
+body{line-height:1.6}
+p{font-size:.97rem}
+.container{width:min(1140px,90%)}
+
+/* header */
+.nav{height:66px}
+.brand img{height:50px}
+.menu{gap:1.5rem;font-size:.93rem}
+.btn{padding:.65rem 1.35rem;font-size:.9rem}
+html{scroll-padding-top:72px}
+
+/* hero */
+.hero{min-height:auto;padding-top:66px}
+.hero-content{padding:4.5rem 0 2.2rem}
+.eyebrow{font-size:.78rem;letter-spacing:.3em}
+.hero h1{font-size:clamp(2rem,4.4vw,3.4rem);margin:.5rem 0 .8rem}
+.tagline{font-size:1.1rem}
+.lead{margin:.6rem 0 1.6rem;font-size:.97rem}
+.hero-stats{margin-bottom:2.2rem}
+.hero-stats a{padding:1rem 1.3rem}
+.hero-stats strong{font-size:1.05rem}
+.hero-stats span{font-size:.82rem}
+
+/* sections */
+.section{padding:4rem 0}
+.title{font-size:clamp(1.45rem,2.4vw,1.95rem);margin-bottom:.8rem}
+.title::after{width:48px;margin-top:.4rem}
+.subtitle{font-size:1.05rem;margin:1.6rem 0 .7rem}
+.section-head{margin:0 auto 2rem}
+.split{gap:3rem}
+.split-img img{height:360px;box-shadow:-12px 12px 0 var(--gold);border-radius:var(--radius) 90px var(--radius) var(--radius)}
+.card-box{padding:1.1rem 1.3rem;margin-bottom:.9rem}
+.card-box h3{font-size:1.05rem}
+.pills span{padding:.35rem .95rem;font-size:.9rem}
+
+/* services */
+.grid-4{gap:1.2rem}
+.grid-3{gap:1rem}
+.svc img{height:150px}
+.svc-body{padding:1.1rem 1.1rem 1.2rem}
+.svc h3{font-size:1rem}
+.svc p{font-size:.86rem}
+.svc-ic{width:44px;height:44px;top:-22px}
+.chips{gap:.5rem}
+.chips span{padding:.42rem 1rem;font-size:.84rem}
+
+/* expertise & process */
+.exp{padding:1.05rem 1.2rem;font-size:.95rem}
+.exp .ic{width:1.6rem;height:1.6rem}
+.process li{padding:1.1rem .8rem}
+.process b{font-size:1.5rem}
+.process h4{font-size:.95rem}
+.process p{font-size:.8rem}
+
+/* gallery & clients */
+.filters{margin:1rem 0 1.5rem}
+.filters button{padding:.4rem 1rem;font-size:.85rem}
+.gallery{column-gap:.8rem}
+.gallery figure{margin-bottom:.8rem}
+.client-grid{gap:.9rem;margin-top:1.4rem}
+.client-grid li{height:96px;padding:.9rem 1.2rem}
+.client-grid img{max-height:62px}
+
+/* why */
+.why>div{padding:1.4rem 1.1rem}
+.why .ic-lg{width:2rem;height:2rem}
+.why h3{font-size:.98rem}
+.why p{font-size:.86rem}
+
+/* contact & form */
+.contact-list{margin-top:1.4rem;gap:.9rem}
+.contact-list>li>.ic{width:42px;height:42px;padding:10px}
+.form{padding:1.6rem;gap:.7rem}
+.form h3{font-size:1.1rem}
+.form input,.form select,.form textarea{padding:.65rem .9rem;font-size:.9rem}
+
+/* footer */
+.footer{padding:2.8rem 0 1.2rem}
+.footer img{height:58px}
+.footer-grid{gap:2rem}
+.copy{margin-top:1.8rem;padding-top:1rem}
+
+/* service pages */
+.page-hero{padding:7rem 0 3rem}
+.page-hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);margin:.4rem 0 .7rem}
+.page-ic .ic-lg{width:2.3rem;height:2.3rem}
+.crumbs{margin-bottom:1rem}
+.intro{font-size:1.02rem;margin:0 auto 2rem}
+.grid-2{gap:1.1rem}
+.others{gap:.8rem}
+.other{padding:.95rem 1.1rem}
+.cta-band{padding:2.2rem 0}
+.cta-band h2{font-size:1.4rem}
+.stats{padding:1.6rem 0}
+.stats strong{font-size:1.9rem}
+
+/* floating buttons a bit smaller */
+.wa-float{width:52px;height:52px;right:18px;bottom:18px}
+.theme-picker{right:18px;bottom:80px}
+.theme-toggle{width:46px;height:46px;margin-left:3px}
+
+@media (max-width:980px){.split-img img{height:300px}}
+@media (max-width:760px){
+  html{font-size:14.5px}
+  .section{padding:3rem 0}
+  .hero-content{padding:3rem 0 1.6rem}
+  .hero h1{font-size:2rem}
+  .split{gap:1.8rem}
+  .split-img img{height:240px;box-shadow:-8px 8px 0 var(--gold)}
+  .page-hero{padding:6rem 0 2.4rem}
+  .menu{top:66px;max-height:calc(100vh - 66px)}
+  .svc img{height:170px}
+}
+
+/* even project grid (replaces masonry) */
+.gallery,.gallery.small{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.gallery figure{margin:0;aspect-ratio:4/3}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figure.more-hidden{display:none}
+.gallery-more{display:flex;justify-content:center;margin-top:1.4rem}
+.gallery-more .btn{background:#fff;color:var(--navy);border-color:var(--gold)}
+.gallery-more .btn:hover{background:var(--gold);color:#fff}
+@media (max-width:760px){.gallery,.gallery.small{grid-template-columns:repeat(2,1fr);gap:.55rem}}
+.gallery-more[hidden]{display:none}

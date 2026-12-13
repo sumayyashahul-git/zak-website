@@ -20,15 +20,36 @@ if (gallery) {
     `<figure data-cat="${cat}"><img src="images/${img}.webp" alt="${cap || 'ZAK fit-out project'}" loading="lazy" width="${DIMS[img][0]}" height="${DIMS[img][1]}">` +
     (cap ? `<figcaption>${cap}</figcaption>` : '') + `</figure>`).join('');
 
+  // Show the first few projects, with a button to reveal the rest
+  const LIMIT = 9;
+  let expanded = false, filter = 'all';
+  const moreWrap = document.createElement('div');
+  moreWrap.className = 'gallery-more';
+  moreWrap.innerHTML = '<button class="btn" type="button"></button>';
+  gallery.after(moreWrap);
+  const moreBtn = moreWrap.querySelector('button');
+  const render = () => {
+    let shown = 0, total = 0;
+    gallery.querySelectorAll('figure').forEach(fig => {
+      const match = filter === 'all' || fig.dataset.cat === filter;
+      fig.classList.toggle('hide', !match);
+      if (match) { total++; fig.classList.toggle('more-hidden', !expanded && ++shown > LIMIT); }
+    });
+    moreWrap.hidden = total <= LIMIT;
+    moreBtn.textContent = expanded ? 'Show fewer projects' : `View all ${total} projects`;
+  };
+  moreBtn.addEventListener('click', () => {
+    expanded = !expanded; render();
+    if (!expanded) document.getElementById('projects').scrollIntoView();
+  });
   document.querySelectorAll('.filters button').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelector('.filters .active').classList.remove('active');
       btn.classList.add('active');
-      const f = btn.dataset.f;
-      gallery.querySelectorAll('figure').forEach(fig =>
-        fig.classList.toggle('hide', f !== 'all' && fig.dataset.cat !== f));
+      filter = btn.dataset.f; render();
     });
   });
+  render();
 }
 
 /* ---------- Lightbox (any gallery) ---------- */
