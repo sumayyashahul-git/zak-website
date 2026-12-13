@@ -1,0 +1,150 @@
+/* ============================================================
+   ZAK Interior Fit Out – site script
+   ============================================================ */
+
+/* ---------- Project gallery (home page) ----------
+   Add a caption to any project, e.g.
+   ['p06', 'commercial', 'Jaecoo Showroom – Dubai'] */
+const projects = [
+  ['p01', 'commercial', ''], ['p02', 'commercial', ''], ['p03', 'commercial', ''], ['p04', 'commercial', ''],
+  ['p05', 'commercial', ''], ['p06', 'commercial', ''], ['p07', 'commercial', ''], ['p08', 'commercial', ''],
+  ['p09', 'commercial', ''], ['p10', 'commercial', ''], ['p11', 'residential', ''], ['p12', 'commercial', ''],
+  ['p13', 'residential', ''], ['p14', 'commercial', ''], ['p15', 'residential', ''], ['p16', 'residential', ''],
+  ['p17', 'residential', ''], ['p18', 'residential', ''], ['p19', 'residential', ''], ['p20', 'residential', '']
+];
+
+const gallery = document.getElementById('gallery');
+if (gallery) {
+  gallery.innerHTML = projects.map(([img, cat, cap]) =>
+    `<figure data-cat="${cat}"><img src="images/${img}.webp" alt="${cap || 'ZAK fit-out project'}" loading="lazy">` +
+    (cap ? `<figcaption>${cap}</figcaption>` : '') + `</figure>`).join('');
+
+  document.querySelectorAll('.filters button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelector('.filters .active').classList.remove('active');
+      btn.classList.add('active');
+      const f = btn.dataset.f;
+      gallery.querySelectorAll('figure').forEach(fig =>
+        fig.classList.toggle('hide', f !== 'all' && fig.dataset.cat !== f));
+    });
+  });
+}
+
+/* ---------- Lightbox (any gallery) ---------- */
+const lb = document.createElement('div');
+lb.className = 'lightbox';
+lb.innerHTML = '<button aria-label="Close">&times;</button><img alt="">';
+document.body.appendChild(lb);
+const lbImg = lb.querySelector('img');
+document.querySelectorAll('.gallery').forEach(g => g.addEventListener('click', e => {
+  const img = e.target.closest('figure')?.querySelector('img');
+  if (!img) return;
+  lbImg.src = img.src; lbImg.alt = img.alt;
+  lb.classList.add('open');
+}));
+lb.addEventListener('click', e => { if (e.target !== lbImg) lb.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+/* ---------- Mobile menu ---------- */
+const menu = document.getElementById('menu');
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+/* ---------- Reveal on scroll ---------- */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('show'));
+}
+
+/* ---------- Quote form ----------
+   On Netlify the form is captured automatically (Netlify Forms) and emailed to you.
+   On any other host it falls back to opening the visitor's email app. */
+const form = document.getElementById('quoteForm');
+if (form) {
+  const status = document.getElementById('formStatus');
+  const WA = '971545805084';
+  const EMAIL = 'info@zakcontracting.com';
+  const USE_NETLIFY_FORMS = true;   // set to false if the site is NOT hosted on Netlify
+  const summary = d =>
+    `Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nEmail: ${d.get('email') || '-'}\nService: ${d.get('service')}\n\n${d.get('message') || ''}`;
+  const setStatus = (msg, cls) => { status.textContent = msg; status.className = 'form-status ' + (cls || ''); };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    setStatus('Sending…');
+    try {
+      if (!USE_NETLIFY_FORMS || location.protocol === 'file:') throw new Error('no form backend');
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString()
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      setStatus('Thank you! Your request has been sent. We will contact you shortly.', 'ok');
+    } catch {
+      // Host without form handling: open email app instead
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Quote request – ' + data.get('service'))}&body=${encodeURIComponent(summary(data))}`;
+      setStatus('Your email app has opened. Just press send.', 'ok');
+    }
+  });
+
+  document.getElementById('waSend').addEventListener('click', () => {
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent('Hello ZAK Interior Fit Out,\n\n' + summary(data))}`, '_blank', 'noopener');
+  });
+}
+
+/* ---------- Footer year ---------- */
+document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
+
+/* ---------- Colour palettes ----------
+   The live colour is set on <html data-theme="..."> in each page.
+   The palette picker only appears in preview mode: add ?preview to the URL
+   (e.g. yoursite.com/?preview) to try the palettes. */
+const themes = [
+  { id: 'gold',    name: 'Gold & Navy (original)', c: ['#c9973a', '#0f1a2b'] },
+  { id: 'crimson', name: 'Logo Red & Charcoal',    c: ['#c8102e', '#17171c'] },
+  { id: 'emerald', name: 'Emerald & Forest',       c: ['#1f9d74', '#14201c'] },
+  { id: 'royal',   name: 'Royal Blue & Midnight',  c: ['#2f6fdb', '#0d1630'] },
+  { id: 'bronze',  name: 'Bronze & Espresso',      c: ['#a8743f', '#2b221c'] },
+  { id: 'teal',    name: 'Coral & Deep Teal',      c: ['#e07a3f', '#0f2e33'] },
+  { id: 'mono',    name: 'Black & Silver',         c: ['#b8b8b8', '#111111'] }
+];
+(() => {
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  let preview = params.has('preview') || params.has('theme');
+  try {
+    if (preview) sessionStorage.setItem('zak-preview', '1');
+    preview = preview || sessionStorage.getItem('zak-preview') === '1';
+  } catch (e) {}
+  if (!preview) return;
+
+  const picker = document.getElementById('themePicker');
+  const list = document.getElementById('themeList');
+  picker.hidden = false;
+  const apply = id => {
+    root.setAttribute('data-theme', id);
+    list.querySelectorAll('.theme-opt').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+    try { sessionStorage.setItem('zak-theme', id); } catch (e) {}
+  };
+  list.innerHTML = themes.map(t =>
+    `<button class="theme-opt" data-id="${t.id}"><span class="sw"><i style="background:${t.c[0]}"></i><i style="background:${t.c[1]}"></i></span>${t.name}</button>`).join('');
+  list.addEventListener('click', e => { const b = e.target.closest('.theme-opt'); if (b) apply(b.dataset.id); });
+  document.getElementById('themeToggle').addEventListener('click', () => picker.classList.toggle('open'));
+  document.addEventListener('click', e => { if (!picker.contains(e.target)) picker.classList.remove('open'); });
+  let saved = null;
+  try { saved = sessionStorage.getItem('zak-theme'); } catch (e) {}
+  apply(params.get('theme') || saved || root.getAttribute('data-theme') || 'gold');
+})();
