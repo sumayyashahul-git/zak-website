@@ -110,8 +110,8 @@ document.querySelectorAll('.year').forEach(el => el.textContent = new Date().get
 
 /* ---------- Colour palettes ----------
    The live colour is set on <html data-theme="..."> in each page.
-   The palette picker only appears in preview mode: add ?preview to the URL
-   (e.g. yoursite.com/?preview) to try the palettes. */
+   The palette picker is shown while SHOW_PALETTE_PICKER is true.
+   When it is false, it only appears with ?preview in the URL. */
 const themes = [
   { id: 'gold',    name: 'Gold & Navy (original)', c: ['#c9973a', '#0f1a2b'] },
   { id: 'crimson', name: 'Logo Red & Charcoal',    c: ['#c8102e', '#17171c'] },
@@ -124,7 +124,8 @@ const themes = [
 (() => {
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
-  let preview = params.has('preview') || params.has('theme');
+  const SHOW_PALETTE_PICKER = true;   // set to false once the final colour is chosen
+  let preview = SHOW_PALETTE_PICKER || params.has('preview') || params.has('theme');
   try {
     if (preview) sessionStorage.setItem('zak-preview', '1');
     preview = preview || sessionStorage.getItem('zak-preview') === '1';
