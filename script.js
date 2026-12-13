@@ -70,11 +70,28 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList
 /* ---------- Mobile menu ---------- */
 const menu = document.getElementById('menu');
 const burger = document.getElementById('burger');
-burger.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
+const backdrop = document.getElementById('navBackdrop');
+const setMenu = open => {
+  menu.classList.toggle('open', open);
   burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.body.classList.toggle('menu-open', open);
+  if (open) { backdrop.hidden = false; requestAnimationFrame(() => backdrop.classList.add('show')); }
+  else { backdrop.classList.remove('show'); setTimeout(() => { if (!menu.classList.contains('open')) backdrop.hidden = true; }, 300); }
+};
+burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+backdrop.addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+window.addEventListener('resize', () => { if (innerWidth > 760 && menu.classList.contains('open')) setMenu(false); });
+
+// Services sub-menu: expands inside the mobile menu
+const dd = document.querySelector('.dd');
+const ddToggle = document.querySelector('.dd-toggle');
+if (dd && ddToggle) ddToggle.addEventListener('click', () => {
+  const open = dd.classList.toggle('open');
+  ddToggle.setAttribute('aria-expanded', open);
 });
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
 
 /* ---------- Reveal on scroll ---------- */
 if ('IntersectionObserver' in window) {
