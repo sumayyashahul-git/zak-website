@@ -438,3 +438,10 @@ html{scroll-padding-top:72px}
 .gallery-more .btn:hover{background:var(--gold);color:#fff}
 @media (max-width:760px){.gallery,.gallery.small{grid-template-columns:repeat(2,1fr);gap:.55rem}}
 .gallery-more[hidden]{display:none}
+
+/* ===== v6: menu links land with the heading ~30px under the header ===== */
+html{scroll-padding-top:66px}
+section[id]{scroll-margin-top:-30px}        /* hides most of the section's top padding when jumping */
+#home{scroll-margin-top:0}
+.reveal{transform:translateY(14px)}
+@media (max-width:760px){section[id]{scroll-margin-top:-14px}}
