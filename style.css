@@ -623,3 +623,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body.menu-open .theme-picker{display:none}
   .menu{padding-bottom:5.5rem}
 }
+
+/* v8: crisp logo on a solid white header */
+.header{background:#fff}
+.brand img{height:56px;width:auto;mix-blend-mode:normal}
+@media (max-width:760px){.brand img{height:46px}}
