@@ -4,16 +4,16 @@
 
 /* ---------- Project gallery (home page) ----------
    Add a caption to any project, e.g.
-   ['p06', 'commercial', 'Jaecoo Showroom – Dubai'] */
+   ['p06', 'commercial', 'Car Showroom – Dubai'] */
 const projects = [
   ['p01', 'commercial', "Showroom reception & display wall"], ['p02', 'commercial', "Showroom glass frontage with LED features"], ['p03', 'commercial', "Showroom entrance with LED ceiling"], ['p04', 'commercial', "Kids' play area with feature mural"],
-  ['p05', 'commercial', "Omoda & Jaecoo showroom façade"], ['p06', 'commercial', "Jaecoo showroom: printed ceiling feature"], ['p07', 'commercial', "LED feature room"], ['p08', 'commercial', "Showroom lounge & display screens"],
-  ['p09', 'commercial', "Lynk & Co showroom feature wall"], ['p10', 'commercial', "Commercial washroom fit-out"], ['p11', 'residential', "Restaurant dining interior"], ['p12', 'commercial', "Office breakout area with timber ceiling"],
+  ['p05', 'commercial', "Showroom façade at night"], ['p06', 'commercial', "Showroom printed ceiling feature"], ['p07', 'commercial', "LED feature room"], ['p08', 'commercial', "Showroom lounge & display screens"],
+  ['p09', 'commercial', "Showroom LED feature wall"], ['p10', 'commercial', "Commercial washroom fit-out"], ['p11', 'residential', "Restaurant dining interior"], ['p12', 'commercial', "Office breakout area with timber ceiling"],
   ['p13', 'residential', "Lounge with timber slat ceiling"], ['p14', 'commercial', "Open-plan office with glass partitions"], ['p15', 'residential', "Dining room with shelving partition"], ['p16', 'residential', "Kitchen with feature ceiling lighting"],
   ['p17', 'residential', "Living room with feature wall lighting"], ['p18', 'residential', "Modern kitchen fit-out"], ['p19', 'residential', "Dining area with built-in joinery"], ['p20', 'residential', "Open-plan living & dining interior"]
 ];
 
-const DIMS = {"p08": [742, 555], "p12": [742, 555], "p13": [742, 555], "p04": [742, 555], "p14": [742, 559], "p20": [742, 558], "p05": [742, 555], "p09": [742, 555], "p02": [742, 559], "p17": [742, 555], "p19": [742, 558], "p07": [742, 555], "p11": [758, 1219], "p15": [742, 559], "p01": [758, 1222], "p06": [762, 1218], "p16": [762, 1218], "p18": [742, 555], "p10": [742, 555], "p03": [742, 559]};
+const DIMS = {"p08": [742, 555], "p12": [742, 555], "p13": [742, 555], "p04": [742, 555], "p14": [742, 559], "p20": [742, 558], "p05": [742, 555], "p09": [742, 555], "p02": [742, 559], "p17": [742, 555], "p19": [742, 558], "p07": [742, 555], "p11": [758, 1219], "p15": [742, 559], "p01": [758, 1222], "p06": [762, 1218], "p16": [762, 1218], "p18": [742, 555], "p10": [742, 555], "p03": [742, 517]};
 const gallery = document.getElementById('gallery');
 if (gallery) {
   gallery.innerHTML = projects.map(([img, cat, cap]) =>
