@@ -2,6 +2,25 @@
    ZAK Interior Fit Out – site script
    ============================================================ */
 
+/* ============================================================
+   Basic protection
+   ============================================================ */
+
+// Stop the site being shown inside another website's frame (clickjacking).
+// GitHub Pages can't send the X-Frame-Options header, so this is done in script.
+if (window.top !== window.self) {
+  document.documentElement.style.display = 'none';          // never show the site inside a frame
+  try { window.top.location.replace(window.self.location.href); } catch (e) {}
+}
+
+// Disable right-click (except inside form fields, so visitors can still paste).
+document.addEventListener('contextmenu', e => {
+  if (!e.target.closest('input, textarea, select')) e.preventDefault();
+});
+
+// Stop images being dragged out of the page.
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
 /* ---------- Project gallery (home page) ----------
    Add a caption to any project, e.g.
    ['p06', 'commercial', 'Car Showroom – Dubai'] */
@@ -128,9 +147,27 @@ if (form) {
   const signoff = d => `\n\nPlease let me know a convenient time to discuss.\nThank you,\n${d.get('name').trim()}\n\n_Sent from the website: ${location.hostname}_`;
   const setStatus = (msg, cls) => { status.textContent = msg; status.className = 'form-status ' + (cls || ''); };
 
+  // Remove control characters and trim; limits are also enforced by maxlength in the HTML
+  const clean = (v, max) => String(v || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
+  const LIMITS = { name: 80, phone: 20, email: 120, service: 60, message: 1500 };
+  const cleaned = () => {
+    const d = new FormData(form);
+    Object.entries(LIMITS).forEach(([k, max]) => d.set(k, clean(d.get(k), max)));
+    return d;
+  };
+  // Stop repeated submissions (spam / double clicks): one send every 30 seconds
+  let lastSent = 0;
+  const tooSoon = () => {
+    const wait = 30000 - (Date.now() - lastSent);
+    if (wait > 0) { setStatus(`Please wait ${Math.ceil(wait / 1000)} seconds before sending again.`, 'err'); return true; }
+    lastSent = Date.now(); return false;
+  };
+  const isBot = () => (form.querySelector('[name="company_website"]').value || '') !== '';
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const data = new FormData(form);
+    if (isBot() || tooSoon()) return;
+    const data = cleaned();
     setStatus('Sending…');
     try {
       if (!USE_NETLIFY_FORMS || location.protocol === 'file:') throw new Error('no form backend');
@@ -150,9 +187,9 @@ if (form) {
   });
 
   document.getElementById('waSend').addEventListener('click', () => {
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(greeting + summary(data, true) + signoff(data))}`, '_blank', 'noopener');
+    if (!form.reportValidity() || isBot() || tooSoon()) return;
+    const data = cleaned();
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(greeting + summary(data, true) + signoff(data))}`, '_blank', 'noopener,noreferrer');
   });
 }
 
@@ -175,45 +212,3 @@ if (secIds.length && !document.body.classList.contains('service-page')) {
 
 /* ---------- Footer year ---------- */
 document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
-
-/* ---------- Colour palettes ----------
-   The live colour is set on <html data-theme="..."> in each page.
-   The palette picker is shown while SHOW_PALETTE_PICKER is true.
-   When it is false, it only appears with ?preview in the URL. */
-const themes = [
-  { id: 'gold',    name: 'Gold & Navy (original)', c: ['#c9973a', '#0f1a2b'] },
-  { id: 'crimson', name: 'Logo Red & Charcoal',    c: ['#c8102e', '#17171c'] },
-  { id: 'emerald', name: 'Emerald & Forest',       c: ['#1f9d74', '#14201c'] },
-  { id: 'royal',   name: 'Royal Blue & Midnight',  c: ['#2f6fdb', '#0d1630'] },
-  { id: 'bronze',  name: 'Bronze & Espresso',      c: ['#a8743f', '#2b221c'] },
-  { id: 'teal',    name: 'Coral & Deep Teal',      c: ['#e07a3f', '#0f2e33'] },
-  { id: 'mono',    name: 'Black & Silver',         c: ['#b8b8b8', '#111111'] }
-];
-(() => {
-  const root = document.documentElement;
-  const params = new URLSearchParams(location.search);
-  const SHOW_PALETTE_PICKER = true;   // set to false once the final colour is chosen
-  let preview = SHOW_PALETTE_PICKER || params.has('preview') || params.has('theme');
-  try {
-    if (preview) sessionStorage.setItem('zak-preview', '1');
-    preview = preview || sessionStorage.getItem('zak-preview') === '1';
-  } catch (e) {}
-  if (!preview) return;
-
-  const picker = document.getElementById('themePicker');
-  const list = document.getElementById('themeList');
-  picker.hidden = false;
-  const apply = id => {
-    root.setAttribute('data-theme', id);
-    list.querySelectorAll('.theme-opt').forEach(b => b.classList.toggle('active', b.dataset.id === id));
-    try { sessionStorage.setItem('zak-theme', id); } catch (e) {}
-  };
-  list.innerHTML = themes.map(t =>
-    `<button class="theme-opt" data-id="${t.id}"><span class="sw"><i style="background:${t.c[0]}"></i><i style="background:${t.c[1]}"></i></span>${t.name}</button>`).join('');
-  list.addEventListener('click', e => { const b = e.target.closest('.theme-opt'); if (b) apply(b.dataset.id); });
-  document.getElementById('themeToggle').addEventListener('click', () => picker.classList.toggle('open'));
-  document.addEventListener('click', e => { if (!picker.contains(e.target)) picker.classList.remove('open'); });
-  let saved = null;
-  try { saved = sessionStorage.getItem('zak-theme'); } catch (e) {}
-  apply(params.get('theme') || saved || root.getAttribute('data-theme') || 'gold');
-})();

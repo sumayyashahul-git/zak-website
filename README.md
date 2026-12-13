@@ -35,12 +35,8 @@ DNS records it shows. Do NOT change the MX records (company email).
 If the live domain is different, search-and-replace `https://zakcontracting.com`
 in all .html files, sitemap.xml and robots.txt.
 
-## Colour palette
-- Live colour: change `data-theme="gold"` on the `<html>` tag of every page to
-  `crimson`, `emerald`, `royal`, `bronze`, `teal` or `mono`.
-- Try palettes: open the site with `?preview` at the end of the URL
-  (e.g. `https://zakcontracting.com/?preview`). A palette button appears; normal
-  visitors never see it.
+## Colours
+Gold & Navy (final). Colours are set as CSS variables at the top of `style.css` (`--gold`, `--navy`).
 
 ## Content to fill in (search the HTML for "TODO", "STATS", "TESTIMONIALS", "MAP")
 - [x] Logo cleaned (watermark removed, transparent PNG from the PDF). An original SVG from the designer is still better → replace `images/logo.png`
@@ -53,3 +49,12 @@ in all .html files, sitemap.xml and robots.txt.
 - [ ] Confirm permission to display client logos
 - [ ] Analytics snippet (Cloudflare Web Analytics / GA4) → `<head>` of each page
 - [ ] Create a Google Business Profile and submit sitemap.xml in Google Search Console
+
+## Security
+- **Content-Security-Policy** (meta tag in every page): only files from this site may load.
+  If you add Google Analytics, Cloudflare Analytics or anything else from another site,
+  add its domain to the CSP line in the `<head>` of each page, or it will be blocked.
+  The Google Maps embed (`https://www.google.com`) is already allowed.
+- Anti-framing (clickjacking) protection, right-click/image-drag disabled, no third-party scripts.
+- Quote form: length limits, phone validation, honeypot for bots, one send per 30 seconds.
+- GitHub: keep **Settings → Pages → Enforce HTTPS** ticked, and use 2FA on the GitHub account.
