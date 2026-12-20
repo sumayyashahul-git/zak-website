@@ -21,56 +21,6 @@ document.addEventListener('contextmenu', e => {
 // Stop images being dragged out of the page.
 document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 
-/* ---------- Project gallery (home page) ----------
-   Add a caption to any project, e.g.
-   ['p06', 'commercial', 'Car Showroom – Dubai'] */
-const projects = [
-  ['p01', 'commercial', "Showroom reception & display wall"], ['p02', 'commercial', "Showroom glass frontage with LED features"], ['p03', 'commercial', "Showroom entrance with LED ceiling"], ['p04', 'commercial', "Kids' play area with feature mural"],
-  ['p05', 'commercial', "Showroom façade at night"], ['p06', 'commercial', "Showroom printed ceiling feature"], ['p07', 'commercial', "LED feature room"], ['p08', 'commercial', "Showroom lounge & display screens"],
-  ['p09', 'commercial', "Showroom LED feature wall"], ['p10', 'commercial', "Commercial washroom fit-out"], ['p11', 'residential', "Restaurant dining interior"], ['p12', 'commercial', "Office breakout area with timber ceiling"],
-  ['p13', 'residential', "Lounge with timber slat ceiling"], ['p14', 'commercial', "Open-plan office with glass partitions"], ['p15', 'residential', "Dining room with shelving partition"], ['p16', 'residential', "Kitchen with feature ceiling lighting"],
-  ['p17', 'residential', "Living room with feature wall lighting"], ['p18', 'residential', "Modern kitchen fit-out"], ['p19', 'residential', "Dining area with built-in joinery"], ['p20', 'residential', "Open-plan living & dining interior"]
-];
-
-const DIMS = {"p08": [742, 555], "p12": [742, 555], "p13": [742, 555], "p04": [742, 555], "p14": [742, 559], "p20": [742, 558], "p05": [742, 555], "p09": [742, 555], "p02": [742, 559], "p17": [742, 555], "p19": [742, 558], "p07": [742, 555], "p11": [758, 1219], "p15": [742, 559], "p01": [758, 1222], "p06": [762, 1218], "p16": [762, 1218], "p18": [742, 555], "p10": [742, 555], "p03": [742, 517]};
-const gallery = document.getElementById('gallery');
-if (gallery) {
-  gallery.innerHTML = projects.map(([img, cat, cap]) =>
-    `<figure data-cat="${cat}"><img src="images/${img}.webp" alt="${cap || 'ZAK fit-out project'}" loading="lazy" width="${DIMS[img][0]}" height="${DIMS[img][1]}">` +
-    (cap ? `<figcaption>${cap}</figcaption>` : '') + `</figure>`).join('');
-
-  // Show the first few projects, with a button to reveal the rest
-  const LIMIT = 9;
-  let expanded = false, filter = 'all';
-  const moreWrap = document.createElement('div');
-  moreWrap.className = 'gallery-more';
-  moreWrap.innerHTML = '<button class="btn" type="button"></button>';
-  gallery.after(moreWrap);
-  const moreBtn = moreWrap.querySelector('button');
-  const render = () => {
-    let shown = 0, total = 0;
-    gallery.querySelectorAll('figure').forEach(fig => {
-      const match = filter === 'all' || fig.dataset.cat === filter;
-      fig.classList.toggle('hide', !match);
-      if (match) { total++; fig.classList.toggle('more-hidden', !expanded && ++shown > LIMIT); }
-    });
-    moreWrap.hidden = total <= LIMIT;
-    moreBtn.textContent = expanded ? 'Show fewer projects' : `View all ${total} projects`;
-  };
-  moreBtn.addEventListener('click', () => {
-    expanded = !expanded; render();
-    if (!expanded) document.getElementById('projects').scrollIntoView();
-  });
-  document.querySelectorAll('.filters button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelector('.filters .active').classList.remove('active');
-      btn.classList.add('active');
-      filter = btn.dataset.f; render();
-    });
-  });
-  render();
-}
-
 /* ---------- Lightbox (any gallery) ---------- */
 const lb = document.createElement('div');
 lb.className = 'lightbox';
@@ -195,7 +145,7 @@ if (form) {
 
 /* ---------- Highlight the current section in the menu (home page) ---------- */
 const navLinks = [...document.querySelectorAll('.menu a[data-sec]')];
-const secIds = ['home', 'about', 'services', 'expertise', 'projects', 'clients', 'contact'].filter(id => document.getElementById(id));
+const secIds = ['home', 'about', 'services', 'expertise', 'clients', 'contact'].filter(id => document.getElementById(id));
 if (secIds.length && !document.body.classList.contains('service-page')) {
   const setActive = () => {
     const y = window.scrollY + 120;
